@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="create_cobblestone_no_limit"
+version="2.0.0"
+displayName="Create: Cobblestone No Limit"
+authors="0304m"
+description="Add generator blocks directly from the pause menu."
+
+[[dependencies.create_cobblestone_no_limit]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="BOTH"
+
+[[dependencies.create_cobblestone_no_limit]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.205,21.2)"
+side="BOTH"
+
+[[dependencies.create_cobblestone_no_limit]]
+modId="createcobblestone"
+type="required"
+versionRange="[1.5.1,1.6)"
+ordering="AFTER"
+side="BOTH"
