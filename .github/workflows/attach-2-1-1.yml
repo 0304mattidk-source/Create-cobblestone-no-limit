@@ -1,0 +1,16 @@
+name: Attach No Limit 2.1.1
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and attach the published JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=create_cobblestone_no_limit-2.1.1.jar
+          gh api "repos/$GITHUB_REPOSITORY/contents/dist/$file?ref=v2.1.1" --jq .content | base64 -d > "$file"
+          echo "778de63f50248cfa3c9688fe30ac43bdf17f5bb972b866f3a1abcac7323f6c30  $file" | sha256sum -c -
+          gh release upload v2.1.1 "$file" --repo "$GITHUB_REPOSITORY"

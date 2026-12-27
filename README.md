@@ -12,7 +12,7 @@ Back up existing worlds before upgrading. Keep existing datapacks if you want to
 
 1. Press Esc and select **Generator Types** in the top left.
 2. Review your custom types or select **+ Add type**. Scroll with the mouse wheel or drag the scrollbar. Search by translated block name or registry ID, for example `minecraft:diamond_block`.
-3. Click a row marked **+** to add it. Choose **My types** to return to the overview.
+3. Click a row to add it. Existing entries are marked **✓ Added**. Choose **My types** to return to the overview.
 4. To remove a custom type, select its row and press **Delete**. Built-in and datapack types are protected.
 
 Opening the editor resumes a single-player world. The owner can add blocks without cheats. Dedicated servers and LAN guests require membership in the server's OP list. Access is checked on the server for every submission. Reopen the menu after gaining OP.
