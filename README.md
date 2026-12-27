@@ -11,14 +11,15 @@ Back up existing worlds before upgrading. Keep existing datapacks if you want to
 ## Adding a generator
 
 1. Press Esc and select **Generator Types** in the top left.
-2. Search by translated block name or registry ID, for example `minecraft:diamond_block`.
-3. Click the row with the plus sign. Wait for **Added** before returning to the game.
+2. Review your custom types or select **+ Add type**. Scroll with the mouse wheel or drag the scrollbar. Search by translated block name or registry ID, for example `minecraft:diamond_block`.
+3. Click a row marked **+** to add it. Choose **My types** to return to the overview.
+4. To remove a custom type, select its row and press **Delete**. Built-in and datapack types are protected.
 
 Opening the editor resumes a single-player world. The owner can add blocks without cheats. Dedicated servers and LAN guests require membership in the server's OP list. Access is checked on the server for every submission. Reopen the menu after gaining OP.
 
 New entries use the parent mod's default stress, speed and storage. The server updates the active generator registry and sends its updated list to all connected clients immediately. Adding a block requires no restart or manual reload. Blocks without an item form are excluded.
 
-The file `create_cobblestone_no_limit.txt` in each world's root stores one block ID per line. The menu only adds entries. To remove an entry, back up the world and edit this file while the world is offline.
+The file `create_cobblestone_no_limit.txt` in each world's root stores one block ID per line. Version 2.1 reads the same file as 2.0. Update both the server and clients together because the network format has changed.
 
 ## Building
 

@@ -35,4 +35,16 @@ class GeneratorTest {
         assertThrows(IOException.class, () -> store.save("minecraft:dirt"));
         assertTrue(store.entries().isEmpty());
     }
+
+    @Test void removalPreservesOtherTypes(@TempDir Path temp) throws IOException {
+        var store = new WorldStore(temp);
+        store.save("minecraft:oak_log");
+        store.save("minecraft:oak_planks");
+        assertFalse(store.remove("minecraft:cobblestone"));
+        assertTrue(store.remove("minecraft:oak_log"));
+        assertFalse(store.remove("minecraft:oak_log"));
+        assertEquals(Set.of("minecraft:oak_planks"), new WorldStore(temp).entries());
+        assertTrue(store.remove("minecraft:oak_planks"));
+        assertTrue(new WorldStore(temp).entries().isEmpty());
+    }
 }

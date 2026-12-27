@@ -22,6 +22,17 @@ final class WorldStore {
     void save(String id) throws IOException {
         var next = new LinkedHashSet<>(saved);
         next.add(id);
+        write(next);
+    }
+
+    boolean remove(String id) throws IOException {
+        var next = new LinkedHashSet<>(saved);
+        if (!next.remove(id)) return false;
+        write(next);
+        return true;
+    }
+
+    private void write(Set<String> next) throws IOException {
         Path temp = Files.createTempFile(file.getParent(), "generator-", ".tmp");
         try {
             Files.write(temp, next);
@@ -33,6 +44,7 @@ final class WorldStore {
         } finally {
             Files.deleteIfExists(temp);
         }
-        saved.add(id);
+        saved.clear();
+        saved.addAll(next);
     }
 }

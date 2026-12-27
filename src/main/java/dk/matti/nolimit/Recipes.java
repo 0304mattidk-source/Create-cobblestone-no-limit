@@ -1,6 +1,8 @@
 package dk.matti.nolimit;
 
 import java.io.IOException;
+import java.util.List;
+import net.createcobblestone.neoforge.data.GeneratorTypesPayload;
 import net.createcobblestone.neoforge.data.GeneratorType;
 import net.createcobblestone.neoforge.data.GeneratorTypeLoader;
 import net.createcobblestone.neoforge.data.GeneratorTypesPayload.GeneratorTypePayload;
@@ -41,8 +43,28 @@ final class Recipes {
         }
     }
 
+    private String key(ResourceLocation block) {
+        return NoLimit.ID + ":generator_types/" + block.getNamespace() + "/" + block.getPath() + ".json";
+    }
+
+    List<String> entries() {
+        return store == null ? List.of() : List.copyOf(store.entries());
+    }
+
+    String remove(MinecraftServer server, String input) throws IOException {
+        var id = ResourceLocation.tryParse(input);
+        if (store == null || id == null || !store.remove(id.toString())) return "Type not found";
+        // Only remove our own entry. Keep built-in and datapack types intact.
+        var types = GeneratorTypeLoader.loadedTypes;
+        if (types.removeIf(t -> t.id().equals(key(id)) && t.block().equals(id.toString()))) {
+            GeneratorTypeLoader.loadGeneratorTypesFromPacket(new GeneratorTypesPayload(List.copyOf(types)));
+            GeneratorTypeLoader.sendGeneratorTypesToClient(server.getPlayerList().getPlayers());
+        }
+        return "Removed " + id;
+    }
+
     private void install(ResourceLocation block) {
-        String key = NoLimit.ID + ":generator_types/" + block.getNamespace() + "/" + block.getPath() + ".json";
+        String key = key(block);
         GeneratorType.initializeNewType(key, block, -1, -1, -1);
         GeneratorTypeLoader.loadedTypes.add(new GeneratorTypePayload(key, block.toString(), -1, -1, -1));
     }
