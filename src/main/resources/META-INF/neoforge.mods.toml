@@ -6,6 +6,7 @@ license="MIT"
 modId="create_cobblestone_no_limit"
 version="2.0.0"
 displayName="Create: Cobblestone No Limit"
+logoFile="assets/create_cobblestone_no_limit/icon.png"
 authors="0304m"
 description="Add generator blocks directly from the pause menu."
 
